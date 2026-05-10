@@ -1,0 +1,357 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/incident_web_web";
+
+@plugin "../vendor/heroicons";
+
+@plugin "../vendor/daisyui" {
+  themes: false;
+}
+
+@plugin "../vendor/daisyui-theme" {
+  name: "commander";
+  default: true;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: #13131b;
+  --color-base-200: #1b1b23;
+  --color-base-300: #34343d;
+  --color-base-content: #e4e1ed;
+  --color-primary: #c0c1ff;
+  --color-primary-content: #1000a9;
+  --color-secondary: #4cd7f6;
+  --color-secondary-content: #003640;
+  --color-accent: #ffb783;
+  --color-accent-content: #4f2500;
+  --color-neutral: #1f1f27;
+  --color-neutral-content: #e4e1ed;
+  --color-info: #4cd7f6;
+  --color-info-content: #001f26;
+  --color-success: #6ce6b4;
+  --color-success-content: #03261d;
+  --color-warning: #ffcb66;
+  --color-warning-content: #3d2600;
+  --color-error: #ffb4ab;
+  --color-error-content: #690005;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+@custom-variant dark (&:where([data-theme=commander], [data-theme=commander] *));
+
+[data-phx-session], [data-phx-teleported-src] {
+  display: contents;
+}
+
+:root {
+  --ic-background: #13131b;
+  --ic-surface-lowest: #0d0d15;
+  --ic-surface-low: #1b1b23;
+  --ic-surface: #1f1f27;
+  --ic-surface-high: #292932;
+  --ic-surface-highest: #34343d;
+  --ic-text: #e4e1ed;
+  --ic-text-dim: #c7c4d7;
+  --ic-outline: rgba(255, 255, 255, 0.1);
+  --ic-outline-strong: #464554;
+  --ic-primary: #c0c1ff;
+  --ic-primary-strong: #8083ff;
+  --ic-primary-ink: #1000a9;
+  --ic-cyan: #4cd7f6;
+  --ic-cyan-strong: #03b5d3;
+  --ic-amber: #ffb783;
+  --ic-danger: #ffb4ab;
+  --ic-danger-strong: #93000a;
+  --ic-success: #78f0c6;
+  --ic-warning: #ffd166;
+}
+
+html {
+  background: var(--ic-background);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ic-text);
+  font-family: "Inter", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(128, 131, 255, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(3, 181, 211, 0.14), transparent 24%),
+    radial-gradient(circle at bottom center, rgba(217, 119, 33, 0.1), transparent 22%),
+    linear-gradient(180deg, #0d0d15 0%, #13131b 18%, #171722 100%);
+}
+
+::selection {
+  background: rgba(192, 193, 255, 0.28);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #464554 #13131b;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #464554;
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #13131b;
+}
+
+.ic-shell {
+  position: relative;
+}
+
+.ic-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 90%);
+}
+
+.ic-nav {
+  background: rgba(19, 19, 27, 0.72);
+  border-bottom: 1px solid var(--ic-outline);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.ic-card {
+  border: 1px solid var(--ic-outline);
+  background: linear-gradient(180deg, rgba(52, 52, 61, 0.32), rgba(27, 27, 35, 0.82));
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.ic-hero-card {
+  border: 1px solid rgba(192, 193, 255, 0.18);
+  background:
+    linear-gradient(135deg, rgba(128, 131, 255, 0.2), rgba(3, 181, 211, 0.12) 50%, rgba(19, 19, 27, 0.88)),
+    rgba(19, 19, 27, 0.78);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 28px 80px rgba(0, 0, 0, 0.35);
+}
+
+.ic-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(199, 196, 215, 0.78);
+}
+
+.ic-label-cyan {
+  color: rgba(76, 215, 246, 0.9);
+}
+
+.ic-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.ic-terminal {
+  border: 1px solid rgba(76, 215, 246, 0.16);
+  background:
+    linear-gradient(180deg, rgba(3, 181, 211, 0.07), transparent 18%),
+    #090b12;
+  color: #7de9ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.ic-terminal code,
+.ic-terminal pre,
+.ic-terminal {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.ic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ic-outline);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.ic-button:hover {
+  transform: translateY(-1px);
+}
+
+.ic-button:focus-visible {
+  outline: 2px solid rgba(192, 193, 255, 0.55);
+  outline-offset: 2px;
+}
+
+.ic-button-primary {
+  border-color: rgba(192, 193, 255, 0.18);
+  color: var(--ic-primary-ink);
+  background: linear-gradient(180deg, #d9daff, #a9abff);
+  box-shadow: 0 0 18px rgba(128, 131, 255, 0.28);
+}
+
+.ic-button-secondary {
+  color: var(--ic-text);
+  background: rgba(31, 31, 39, 0.66);
+}
+
+.ic-button-ghost {
+  border-color: rgba(76, 215, 246, 0.14);
+  color: var(--ic-cyan);
+  background: rgba(3, 181, 211, 0.06);
+  box-shadow: 0 0 12px rgba(76, 215, 246, 0.14);
+}
+
+.ic-button-danger {
+  border-color: rgba(255, 180, 171, 0.18);
+  color: #ffd7d2;
+  background: rgba(147, 0, 10, 0.24);
+}
+
+.ic-input,
+.ic-select,
+.ic-textarea {
+  width: 100%;
+  border: 1px solid rgba(144, 143, 160, 0.32);
+  border-radius: 0.75rem;
+  background: rgba(27, 27, 35, 0.84);
+  color: var(--ic-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.ic-input,
+.ic-select {
+  min-height: 2.9rem;
+  padding: 0.72rem 0.9rem;
+}
+
+.ic-textarea {
+  padding: 0.9rem;
+}
+
+.ic-input::placeholder,
+.ic-textarea::placeholder {
+  color: rgba(199, 196, 215, 0.42);
+}
+
+.ic-input:focus,
+.ic-select:focus,
+.ic-textarea:focus {
+  outline: none;
+  border-color: rgba(192, 193, 255, 0.64);
+  box-shadow:
+    0 0 0 1px rgba(192, 193, 255, 0.18),
+    0 0 18px rgba(128, 131, 255, 0.18);
+}
+
+.ic-field {
+  margin-bottom: 1rem;
+}
+
+.ic-section-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ic-text);
+}
+
+.ic-table-shell {
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.ic-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ic-table thead {
+  background: rgba(52, 52, 61, 0.46);
+}
+
+.ic-table th {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-size: 0.72rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(199, 196, 215, 0.72);
+}
+
+.ic-table td {
+  padding: 1rem;
+  vertical-align: top;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(228, 225, 237, 0.94);
+}
+
+.ic-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.ic-table tbody tr:hover {
+  background: rgba(192, 193, 255, 0.045);
+}
+
+.ic-list > li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ic-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.32rem 0.72rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ic-glow-primary {
+  box-shadow: 0 0 16px rgba(128, 131, 255, 0.18);
+}
+
+.ic-glow-cyan {
+  box-shadow: 0 0 16px rgba(76, 215, 246, 0.18);
+}

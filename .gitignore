@@ -1,0 +1,10 @@
+.DS_Store
+.env
+apps/incident_web/_build
+apps/incident_web/deps
+apps/incident_web/cover
+apps/incident_web/.elixir_ls
+apps/ai_service/.venv
+apps/ai_service/__pycache__
+apps/ai_service/**/*.pyc
+

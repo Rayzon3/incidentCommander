@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: incident_commander_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d incident_commander_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  ai_service:
+    build:
+      context: ./apps/ai_service
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/incident_commander_dev
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-thenlper/gte-large}
+      CHAT_MODEL: ${CHAT_MODEL:-openai/gpt-oss-120b:fastest}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/ai_service:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  phoenix:
+    build:
+      context: ./apps/incident_web
+    environment:
+      DATABASE_URL: ecto://postgres:postgres@postgres:5432/incident_commander_dev
+      AI_SERVICE_URL: http://ai_service:8000
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-insecure-dev-secret-key-base}
+      PHX_SERVER: "true"
+      PHX_BIND_ADDRESS: 0.0.0.0
+      PORT: "4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai_service:
+        condition: service_started
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./apps/incident_web:/app
+    command: sh -c "mix deps.get && mix ecto.create && mix ecto.migrate && mix phx.server"
+
+volumes:
+  postgres_data:
